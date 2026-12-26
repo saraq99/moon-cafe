@@ -81,7 +81,7 @@
 <body>
 
 <div class="card">
-    <img class="cafe-banner" src="{{ url_for('static', filename='images/mooncafe.png') }}" alt="Moon Cafe">
+  
     <h1>🌙 Moon Cafe</h1>
     <h3>Coins: <span id="coins">{{ coins }}</span> 🪙</h3>
 
@@ -95,9 +95,8 @@
     <p>Customer Order: <strong id="order">{{ order }}</strong></p>
     <div class="timer-bar"><div id="timer-fill"></div></div>
 
-    <div class="cup-visual">
-        <img src="{{ url_for('static', filename='images/latte.png') }}" alt="Latte" width="90" style="image-rendering: pixelated;">
-    </div>
+    <div class="cup-visual" style="font-size: 56px;">☕✨</div>
+
 
     <div>
         <button onclick="addIngredient('beans')">+ Beans</button>

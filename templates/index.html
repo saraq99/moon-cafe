@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Cafe Game</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; background-color: #f4ece1; padding: 40px; }
+        .card { background: white; padding: 20px; border-radius: 10px; max-width: 400px; margin: auto; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        button { padding: 10px 15px; margin: 5px; font-size: 16px; cursor: pointer; border-radius: 5px; border: 1px solid #ccc; }
+        .serve-btn { background-color: #6f4e37; color: white; border: none; margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>☕ Cozy Cafe</h1>
+    <h3>Coins: <span id="coins">{{ coins }}</span></h3>
+    <p>Customer Order: <strong id="order">{{ order }}</strong></p>
+
+    <div>
+        <button onclick="addIngredient('beans')">+ Beans</button>
+        <button onclick="addIngredient('milk')">+ Milk</button>
+        <button onclick="addIngredient('water')">+ Water</button>
+    </div>
+
+    <p>In Cup: <span id="cup">Empty</span></p>
+
+    <button onclick="clearCup()">Clear Cup</button>
+    <button class="serve-btn" onclick="serveOrder()">Serve Drink</button>
+
+    <p id="feedback" style="font-weight: bold; margin-top: 15px;"></p>
+</div>
+
+<script>
+    let cup = [];
+
+    function addIngredient(item) {
+        cup.push(item);
+        document.getElementById("cup").innerText = cup.join(", ");
+    }
+
+    function clearCup() {
+        cup = [];
+        document.getElementById("cup").innerText = "Empty";
+    }
+
+    async function serveOrder() {
+        const response = await fetch("/serve", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ ingredients: cup })
+        });
+        const result = await response.json();
+
+        document.getElementById("feedback").innerText = result.message;
+        document.getElementById("coins").innerText = result.coins;
+        document.getElementById("order").innerText = result.next_order;
+        clearCup();
+    }
+</script>
+
+</body>
+</html>
